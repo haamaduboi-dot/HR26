@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    nav {
+      background-color: transparent;
+      color: white;
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    nav h1 {
+      background-color: rgba(0, 0, 0, 0.85);
+      padding: 8px 20px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      margin: 0;
+    }
+
+    nav div {
+      background-color: rgba(0, 0, 0, 0.85);
+      padding: 8px 20px;
+      border-radius: 30px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    #searchBar {
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      width: 200px;
+    }
+
+    .hero {
+      background-color: #111;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #aaa;
+    }
+
+    .hero button {
+      background-color: white;
+      color: black;
+      padding: 15px 40px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hero button:hover {
+      background-color: #ddd;
+    }
+
+    .shop {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px;
+    }
+
+    .product-card {
+      background-color: white;
+      width: 200px;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    button {
+      background-color: #000;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    footer {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 40px;
+      margin-top: 60px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR26</title>
+</head>
+<body>
+
+  <nav>
+    <h1>HR26</h1>
+    <div>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <input type="text" id="searchBar" placeholder="Search products..." onkeyup="searchProducts()">
+      <a href="#">Cart (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>New Drop 🖤</h1>
+    <p>Premium streetwear for the culture</p>
+    <button onclick="document.querySelector('.shop').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+  </div>
+
+  <script>
+    let cartCount = 0
+
+    function addToCart() {
+      cartCount = cartCount + 1
+      document.getElementById("cartCount").innerText = cartCount
+    }
+
+    function searchProducts() {
+      let input = document.getElementById("searchBar").value.toLowerCase()
+      let cards = document.querySelectorAll(".product-card")
+      cards.forEach(function(card) {
+        let name = card.querySelector("h2").innerText.toLowerCase()
+        if (name.includes(input)) {
+          card.style.display = "block"
+        } else {
+          card.style.display = "none"
+        }
+      })
+    }
+  </script>
+
+  <div class="shop">
+    <div class="product-card">
+      <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQjB7KG9kvyBQsekVWA3yJBODmf0r3qd8NwZs54ZJH2uQ-vrGCqORQaiB_v7T5ryS8iOkk4Kj491vJVbkFTFDorySD3ZKeJlfnL2sJSOf4kTSfHeY5yLV9VrA" alt="Product Image" width="200">
+      <h2>Full Sleeve</h2>
+      <p>₹1,24,199.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQwLn1rHpiL01E5ayBf9OXbjYAWCk5ayzjr74dT25pnvwcrMsrU0qE9oz8HwQ4KSSV83OOoAC5zjrNcWiiY5XtJxlWGbgz0pi_w3nnNtK4ilztbfJ161N84" alt="Product Image" width="200">
+      <h2>Tee</h2>
+      <p>₹92,122.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQj9fBxEno-FuDNmTuhTyhHjFutoxDbF_qsyNcbboVsJuUnAVLrarAxtLHasICp8lnC8SjLCU7_yFd0faFVH1dSdXtoFMZsSCmQRDhErUw80Pj__P75gNgu" alt="Product Image" width="200">
+      <h2>Chrome Full Sleeve</h2>
+      <p>₹78,990.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQbRgybfrHXSoVONv_H7ZKnhAPxfCDD9NIUiOtFDVqQC8aAcE4drmOVSy-YPGmdqvH1k0CM85r_4qvxB0A6kxL6r30P2E8KaBeX-p2WYdneBfDcdBEZV4kqdw" alt="Product Image" width="200">
+      <h2>Black Tee</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTAzzGvC1ijiROF9j2hTQ9zBUWpdkO1GeuNBEIkhJEIJUL2lUl58HY_sLpQ4cbIYuzMqPxAiHNhX4ng6ljpnZ3Q9ugo3bF71AAbEpwH3Jqm1aJMeKfd1VH9" alt="Product Image" width="200">
+      <h2>Black Tee 2</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTAzzGvC1ijiROF9j2hTQ9zBUWpdkO1GeuNBEIkhJEIJUL2lUl58HY_sLpQ4cbIYuzMqPxAiHNhX4ng6ljpnZ3Q9ugo3bF71AAbEpwH3Jqm1aJMeKfd1VH9" alt="Product Image" width="200">
+      <h2>Black Tee 2</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTAzzGvC1ijiROF9j2hTQ9zBUWpdkO1GeuNBEIkhJEIJUL2lUl58HY_sLpQ4cbIYuzMqPxAiHNhX4ng6ljpnZ3Q9ugo3bF71AAbEpwH3Jqm1aJMeKfd1VH9" alt="Product Image" width="200">
+      <h2>Black Tee 2</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTAzzGvC1ijiROF9j2hTQ9zBUWpdkO1GeuNBEIkhJEIJUL2lUl58HY_sLpQ4cbIYuzMqPxAiHNhX4ng6ljpnZ3Q9ugo3bF71AAbEpwH3Jqm1aJMeKfd1VH9" alt="Product Image" width="200">
+      <h2>Black Tee 2</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTAzzGvC1ijiROF9j2hTQ9zBUWpdkO1GeuNBEIkhJEIJUL2lUl58HY_sLpQ4cbIYuzMqPxAiHNhX4ng6ljpnZ3Q9ugo3bF71AAbEpwH3Jqm1aJMeKfd1VH9" alt="Product Image" width="200">
+      <h2>Black Tee 2</h2>
+      <p>₹89,996.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+    <div class="product-card">
+      <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTrN0wDMLOQCnOiYiO23Q4c_eABgh6SZTPSDZ5LumO-BeObs7GoPJ5osOfk708_n0PFiRiMBicWwT0vbC8ctIf57I0eQevH9iQifDNaf2IjfiZZTwRN4Ac8" alt="Product Image" width="200">
+      <h2>Camo Tee</h2>
+      <p>₹67,678.00</p>
+      <button onclick="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <footer>
+    <h2>HR26</h2>
+    <p>Premium streetwear for the culture 🖤</p>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Whatsapp</a>
+      <a href="#">Contact</a>
+    </div>
+    <p>© 2026 HR26. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
